@@ -6,6 +6,13 @@
 
 One tiny Python 3.13 stdlib program (`main.py`) that answers a conversation turn: it reads `/input/<id>.in`, uses the given name and mood, recalls names from history lines the message brings up, and writes `{"reply": ..., "remember": [...]}` to `/output/<id>.out`.
 
+## How it works
+
+Reads the turn from `MAKEFUN_INPUT_DIR` (default `/input`).
+Replies with the given name and one word from the mood's list, recalling names from history lines the message brings up.
+Packs the message's names into `remember` and avoids repeating the companion's last reply.
+Writes one JSON line to `MAKEFUN_OUTPUT_DIR` (default `/output`).
+
 ## Run it
 
 ```sh
